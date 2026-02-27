@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTFRB | My Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* --- GLOBAL THEME VARIABLES --- */
+        :root {
+            --ltfrb-blue: #0038A8;
+            --ltfrb-dark: #001f5c;
+            --ltfrb-gold: #FFD700;
+            --bg-dark: #050a14;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --neon-blue: #00d2ff;
+            --success-green: #00ff88;
+            --text-dim: #94a3b8;
+            --border-dim: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .main-screen {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* --- SIDEBAR NAVIGATION --- */
+        .side-nav {
+            width: 90px;
+            background: var(--ltfrb-dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 25px 0;
+            border-right: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 100;
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 50px;
+        }
+
+        .logo-area i { font-size: 1.8rem; color: var(--ltfrb-gold); }
+        .logo-text { font-size: 0.6rem; font-weight: 800; color: var(--ltfrb-gold); letter-spacing: 1px; }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            flex-grow: 1;
+        }
+
+        .nav-item {
+            position: relative;
+            width: 54px;
+            height: 54px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.4);
+            border-radius: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item i { font-size: 1.3rem; }
+
+        .nav-item:hover, .nav-item.active {
+            color: var(--neon-blue);
+            background: rgba(0, 210, 255, 0.1);
+        }
+
+        .nav-item.active::before {
+            content: '';
+            position: absolute;
+            left: -18px;
+            width: 4px;
+            height: 20px;
+            background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* --- PROFILE CONTENT LAYOUT --- */
+        .portal-content {
+            flex-grow: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        .profile-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+            align-items: start;
+            margin-top: 20px;
+            max-width: 1200px;
+        }
+
+        /* --- DIGITAL ID CARD --- */
+        .digital-id-card {
+            background: linear-gradient(135deg, #001f5c 0%, #0038A8 100%);
+            border-radius: 24px;
+            padding: 35px 25px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Scan-line pattern effect */
+        .digital-id-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(255,255,255,0.03) 1px, rgba(255,255,255,0.03) 2px);
+            pointer-events: none;
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            color: var(--ltfrb-gold);
+        }
+
+        .photo-area {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 25px;
+        }
+
+        .photo-area img {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            object-fit: cover;
+            border: 4px solid #fff;
+            position: relative;
+            z-index: 2;
+        }
+
+        .photo-frame {
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border: 2px solid var(--neon-blue);
+            border-radius: 25px;
+            opacity: 0.5;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 0.2; }
+            100% { transform: scale(1); opacity: 0.5; }
+        }
+
+        .id-info h2 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .designation {
+            font-size: 0.8rem;
+            color: var(--neon-blue);
+            font-weight: 700;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        .qr-code {
+            font-size: 4.5rem;
+            color: #fff;
+            margin: 20px 0;
+            opacity: 0.8;
+        }
+
+        .badge-number {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: #fff;
+            letter-spacing: 3px;
+            background: rgba(0,0,0,0.2);
+            padding: 5px 15px;
+            border-radius: 5px;
+        }
+
+        .card-footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .status-indicator {
+            background: var(--success-green);
+            color: #000;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 6px 20px;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
+        }
+
+        /* --- DETAILS SECTION --- */
+        .detail-group {
+            background: var(--card-bg);
+            border: 1px solid var(--border-dim);
+            padding: 30px;
+            border-radius: 24px;
+            margin-bottom: 25px;
+        }
+
+        .detail-group h3 {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid var(--border-dim);
+            padding-bottom: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .info-item label {
+            display: block;
+            font-size: 0.8rem;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .info-item span {
+            font-size: 1.15rem;
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .biometric-row {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .bio-status {
+            background: rgba(0, 255, 136, 0.05);
+            color: var(--success-green);
+            padding: 12px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .update-bio-btn {
+            margin-left: auto;
+            background: transparent;
+            border: 1px solid var(--neon-blue);
+            color: var(--neon-blue);
+            padding: 12px 25px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .update-bio-btn:hover {
+            background: var(--neon-blue);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+        }
+
+        /* --- TOOLTIP STYLE --- */
+        .nav-item::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            left: 100%;
+            margin-left: 20px;
+            padding: 6px 12px;
+            background: #1e293b;
+            color: white;
+            font-size: 0.75rem;
+            border-radius: 6px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.2s;
+            z-index: 10;
+        }
+
+        .nav-item:hover::after { opacity: 1; visibility: visible; }
+    </style>
+</head>
+<body>
+    <div class="main-screen">
+        <nav class="side-nav">
+            <div class="logo-area">
+                <i class="fas fa-bus-alt"></i>
+                <span class="logo-text">LTFRB</span>
+            </div>
+            <div class="nav-links">
+                <a href="employee-portal.html" class="nav-item" data-tooltip="Clock In/Out">
+                    <i class="fas fa-fingerprint"></i>
+                </a>
+                <a href="my-logs.html" class="nav-item" data-tooltip="My Attendance">
+                    <i class="fas fa-history"></i>
+                </a>
+                <a href="profile.html" class="nav-item active" data-tooltip="My Profile">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+            </div>
+            <div class="side-bottom">
+                <a href="login&register.html" class="nav-item logout-btn" data-tooltip="Exit Portal">
+                    <i class="fas fa-power-off"></i>
+                </a>
+            </div>
+        </nav>
+
+        <section class="portal-content">
+            <div class="profile-container">
+                <div class="id-card-section">
+                    <div class="digital-id-card">
+                        <div class="card-header">
+                            <i class="fas fa-bus-alt"></i>
+                            <span>LTFRB OFFICIAL ID</span>
+                        </div>
+                        <div class="photo-area">
+                            <img src="https://ui-avatars.com/api/?name=Maria+Dela+Cruz&background=0038A8&color=fff&size=128" alt="Profile Photo">
+                            <div class="photo-frame"></div>
+                        </div>
+                        <div class="id-info">
+                            <h2>MARIA DELA CRUZ</h2>
+                            <p class="designation">SENIOR TRANSPORT INSPECTOR</p>
+                            <div class="qr-code">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <span class="badge-number">NCR-2026-0452</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="status-indicator">ACTIVE DUTY</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="details-section">
+                    <div class="detail-group">
+                        <h3><i class="fas fa-id-card"></i> Employment Details</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Department</label>
+                                <span>Enforcement & Monitoring</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Station Assignment</label>
+                                <span>NCR-MAIN-HQ</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Date of Hire</label>
+                                <span>January 15, 2022</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Shift Schedule</label>
+                                <span>08:00 AM - 05:00 PM</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-group">
+                        <h3><i class="fas fa-fingerprint"></i> Biometric Registry</h3>
+                        <div class="biometric-row">
+                            <div class="bio-status verified">
+                                <i class="fas fa-check-circle"></i> Face ID Registered
+                            </div>
+                            <div class="bio-status verified">
+                                <i class="fas fa-check-circle"></i> Fingerprint Scanned
+                            </div>
+                            <button class="update-bio-btn">Update Data</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

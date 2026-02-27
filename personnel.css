@@ -1,0 +1,124 @@
+/* PERSONNEL SPECIFIC STYLES */
+.filter-bar {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.search-box {
+    flex-grow: 1;
+    position: relative;
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    padding: 0 15px;
+}
+
+.search-box i { color: var(--text-dim); }
+.search-box input {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    outline: none;
+}
+
+.filter-select {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 12px;
+    outline: none;
+}
+
+/* TABLE STYLING */
+.table-container {
+    background: var(--card-bg);
+    border: 1px solid var(--border-light);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.personnel-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.personnel-table th {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 18px 25px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+}
+
+.personnel-table td {
+    padding: 15px 25px;
+    border-bottom: 1px solid var(--border-light);
+    font-size: 0.9rem;
+}
+
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 35px;
+    height: 35px;
+    background: var(--ltfrb-gold);
+    color: black;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.75rem;
+}
+
+.verified { color: #00ff88; margin-right: 5px; }
+
+/* STATUS TAGS */
+.status-tag {
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 800;
+}
+
+.status-tag.active { background: rgba(0, 255, 136, 0.1); color: #00ff88; }
+.status-tag.offline { background: rgba(255, 255, 255, 0.05); color: var(--text-dim); }
+
+/* ACTIONS */
+.actions button {
+    background: transparent;
+    border: none;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 1rem;
+    margin-right: 10px;
+    transition: 0.2s;
+}
+
+.actions button:hover { color: var(--admin-neon); }
+.actions button.delete:hover { color: #ff4d4d; }
+
+.add-employee-btn {
+    background: var(--ltfrb-blue);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add-employee-btn:hover { background: var(--admin-neon); color: black; }

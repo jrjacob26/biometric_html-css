@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTFRB | Emergency Broadcast</title>
+    <link rel="stylesheet" href="admin-dashboard.css"> <link rel="stylesheet" href="admin-alert.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-screen">
+        <nav class="side-nav">
+            <div class="logo-area">
+                <i class="fas fa-bus-alt"></i>
+                <span class="logo-text">LTFRB</span>
+            </div>
+            <div class="nav-links">
+                <a href="admin-biometric.html" class="nav-item"><i class="fas fa-desktop"></i></a>
+                <a href="admin-dashboard.html" class="nav-item"><i class="fas fa-chart-pie"></i></a>
+                <a href="personnel-mgmt.html" class="nav-item"><i class="fas fa-users-cog"></i></a>
+            </div>
+            <div class="side-bottom">
+                <a href="admin-alert.html" class="nav-item active emergency-btn"><i class="fas fa-exclamation-triangle"></i></a>
+                <a href="login&register.html" class="nav-item logout-btn"><i class="fas fa-lock"></i></a>
+            </div>
+        </nav>
+
+        <section class="portal-content">
+            <header class="admin-header">
+                <div class="welcome-msg">
+                    <h1 class="warning-text">System Alert Dispatch</h1>
+                    <p>Issue agency-wide notifications or initiate emergency protocols.</p>
+                </div>
+                <div class="broadcast-status">
+                    <span class="pulse-icon"></span> BROADCAST READY
+                </div>
+            </header>
+
+            <div class="alert-grid">
+                <div class="alert-panel dispatch-form">
+                    <h3><i class="fas fa-bullhorn"></i> New Broadcast</h3>
+                    
+                    <div class="form-section">
+                        <label>Alert Level</label>
+                        <div class="alert-types">
+                            <label class="type-card info">
+                                <input type="radio" name="level" checked>
+                                <div class="type-content">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>INFO</span>
+                                </div>
+                            </label>
+                            <label class="type-card warning">
+                                <input type="radio" name="level">
+                                <div class="type-content">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span>WARN</span>
+                                </div>
+                            </label>
+                            <label class="type-card critical">
+                                <input type="radio" name="level">
+                                <div class="type-content">
+                                    <i class="fas fa-radiation"></i>
+                                    <span>LOCK</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <label>Target Terminals</label>
+                        <select class="admin-select">
+                            <option>All NCR Kiosks</option>
+                            <option>Main HQ Only</option>
+                            <option>Field Inspection Units</option>
+                        </select>
+                    </div>
+
+                    <div class="form-section">
+                        <label>Message Content</label>
+                        <textarea placeholder="Type the emergency message to be displayed on all employee terminals..." rows="4"></textarea>
+                    </div>
+
+                    <button class="trigger-btn" onclick="confirmDispatch()">
+                        <i class="fas fa-paper-plane"></i> DISPATCH SYSTEM ALERT
+                    </button>
+                </div>
+
+                <div class="alert-panel status-monitor">
+                    <h3><i class="fas fa-history"></i> Recent Dispatches</h3>
+                    <div class="alert-log">
+                        <div class="log-item critical">
+                            <div class="log-meta">10:15 AM | FEB 27</div>
+                            <div class="log-msg"><strong>SYSTEM LOCKDOWN:</strong> Maintenance in progress.</div>
+                        </div>
+                        <div class="log-item info">
+                            <div class="log-meta">08:00 AM | FEB 27</div>
+                            <div class="log-msg">Morning shift attendance sync completed.</div>
+                        </div>
+                        <div class="log-item warning">
+                            <div class="log-meta">02:30 PM | FEB 26</div>
+                            <div class="log-msg">Network instability detected in Station Gate 3.</div>
+                        </div>
+                    </div>
+
+                    <div class="system-override">
+                        <h4>Security Overrides</h4>
+                        <div class="override-controls">
+                            <button class="override-btn">FORCE LOGOUT ALL</button>
+                            <button class="override-btn">REBOOT KIOSKS</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function confirmDispatch() {
+            if(confirm("CONFIRM BROADCAST?\nThis message will appear immediately on all selected employee terminals.")) {
+                alert("Broadcast Sent Successfully.");
+            }
+        }
+    </script>
+</body>
+</html>

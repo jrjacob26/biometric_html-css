@@ -1,0 +1,237 @@
+:root {
+    --ltfrb-blue: #0038A8;
+    --ltfrb-dark: #001f5c;
+    --ltfrb-gold: #FFD700;
+    --bg-dark: #050a14;
+    --neon-blue: #00d2ff;
+    --success-green: #00ff88;
+    --alert-red: #ff4d4d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: white;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-screen {
+    display: flex;
+    height: 100vh;
+}
+
+/* --- SIDEBAR NAVIGATION --- */
+.side-nav {
+    width: 90px;
+    background: var(--ltfrb-dark);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 0;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 100;
+}
+
+.logo-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 50px;
+}
+
+.logo-area i { font-size: 1.8rem; color: var(--ltfrb-gold); }
+.logo-text { font-size: 0.6rem; font-weight: 800; color: var(--ltfrb-gold); letter-spacing: 1px; }
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex-grow: 1;
+}
+
+.nav-item {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.4);
+    border-radius: 14px;
+    transition: all 0.3s ease;
+}
+
+.nav-item i { font-size: 1.3rem; }
+
+.nav-item:hover, .nav-item.active {
+    color: var(--neon-blue);
+    background: rgba(0, 210, 255, 0.1);
+}
+
+.nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: -18px;
+    width: 4px;
+    height: 20px;
+    background: var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+    border-radius: 0 4px 4px 0;
+}
+
+/* Tooltip Labels */
+.nav-item::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 100%;
+    margin-left: 20px;
+    padding: 6px 12px;
+    background: #1e293b;
+    color: white;
+    font-size: 0.7rem;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.2s;
+    pointer-events: none;
+}
+
+.nav-item:hover::after { opacity: 1; visibility: visible; }
+
+/* Badge */
+.nav-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--alert-red);
+    color: white;
+    font-size: 0.6rem;
+    font-weight: bold;
+    padding: 2px 5px;
+    border-radius: 10px;
+    border: 2px solid var(--ltfrb-dark);
+}
+
+.side-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.emergency-btn { color: var(--alert-red); }
+
+/* --- MAIN CONTENT AREA --- */
+.portal-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.system-time h2 { font-size: 3.5rem; font-weight: 200; }
+.system-time p { color: var(--neon-blue); font-size: 0.9rem; text-transform: uppercase; }
+
+.station-info { text-align: right; }
+.station-id {
+    background: rgba(255,255,255,0.05);
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.status-dot {
+    width: 8px; height: 8px;
+    background: var(--success-green);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--success-green);
+}
+
+.network-status { font-size: 0.7rem; color: #64748b; }
+
+/* --- SCANNER --- */
+.biometric-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.scan-frame {
+    width: 260px; height: 260px;
+    border: 2px solid var(--neon-blue);
+    border-radius: 40px;
+    position: relative;
+    display: flex;
+    align-items: center; justify-content: center;
+    font-size: 6rem;
+    color: rgba(0, 210, 255, 0.1);
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.scan-line {
+    position: absolute;
+    width: 100%; height: 3px;
+    background: var(--neon-blue);
+    box-shadow: 0 0 15px var(--neon-blue);
+    animation: scanMove 3s infinite ease-in-out;
+}
+
+@keyframes scanMove { 0%, 100% { top: 0%; } 50% { top: 100%; } }
+
+.instruction h3 { font-size: 1.5rem; margin-bottom: 5px; }
+.instruction p { color: #64748b; font-size: 0.9rem; margin-bottom: 40px; text-align: center;}
+
+/* --- ACTION CARDS --- */
+.action-grid { display: flex; gap: 20px; width: 100%; max-width: 600px; }
+
+.action-card {
+    flex: 1;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 25px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+    color: white;
+}
+
+.action-card:hover { background: rgba(0, 210, 255, 0.05); border-color: var(--neon-blue); transform: translateY(-5px); }
+.card-icon { font-size: 1.8rem; color: var(--ltfrb-gold); }
+.card-text h4 { font-size: 1.1rem; }
+.card-text span { font-size: 0.75rem; color: #64748b; }
+
+/* --- FOOTER TAPE --- */
+.monitoring-tape {
+    background: var(--ltfrb-dark);
+    margin: 40px -40px -40px -40px;
+    padding: 15px;
+}
+
+.tape-content { display: flex; justify-content: space-around; font-size: 0.7rem; color: var(--neon-blue); font-weight: 700; text-transform: uppercase; }

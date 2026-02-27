@@ -1,0 +1,160 @@
+:root {
+    --ltfrb-blue: #0038A8;
+    --success-green: #00ff88;
+    --bg-dark: #050a14;
+    --card-white: #ffffff;
+    --text-grey: #64748b;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.success-container {
+    background: var(--card-white);
+    width: 100%;
+    max-width: 500px;
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Status Header */
+.check-circle {
+    width: 80px;
+    height: 80px;
+    background: var(--success-green);
+    color: white;
+    font-size: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.4);
+}
+
+.status-header h1 {
+    color: #1e293b;
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.status-header p {
+    color: var(--text-grey);
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+/* User Profile Section */
+.profile-summary {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 30px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px dashed #cbd5e1;
+}
+
+.user-photo {
+    width: 80px;
+    height: 80px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 2px solid var(--ltfrb-blue);
+}
+
+.user-details h2 {
+    font-size: 1.1rem;
+    color: var(--ltfrb-blue);
+}
+
+.designation {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.id-number {
+    font-size: 0.75rem;
+    color: var(--text-grey);
+}
+
+/* Log Table */
+.log-details {
+    text-align: left;
+    font-size: 0.9rem;
+}
+
+.log-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.label { color: var(--text-grey); }
+.value { font-weight: 600; color: #1e293b; }
+
+.action-type {
+    color: #059669;
+    background: #dcfce7;
+    padding: 2px 10px;
+    border-radius: 4px;
+}
+
+/* Footer & Countdown */
+.footer-actions p {
+    font-size: 0.85rem;
+    color: var(--text-grey);
+    margin-bottom: 20px;
+}
+
+#countdown {
+    font-weight: bold;
+    color: var(--ltfrb-blue);
+}
+
+.done-btn {
+    display: inline-block;
+    padding: 12px 30px;
+    background: var(--ltfrb-blue);
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.done-btn:hover {
+    background: #002d86;
+    box-shadow: 0 4px 12px rgba(0, 56, 168, 0.2);
+}

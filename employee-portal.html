@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTFRB | Employee Portal</title>
+    <link rel="stylesheet" href="employee-portal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-screen">
+        <nav class="side-nav">
+            <div class="logo-area">
+                <i class="fas fa-bus-alt"></i>
+                <span class="logo-text">LTFRB</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="employee-portal.html" class="nav-item active" data-tooltip="Clock In/Out">
+                    <i class="fas fa-fingerprint"></i>
+                </a>
+                
+                <a href="my-logs.html" class="nav-item" data-tooltip="My Attendance">
+                    <i class="fas fa-history"></i>
+                </a>
+
+                <a href="profile.html" class="nav-item" data-tooltip="My Profile">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+            </div>
+
+            <div class="side-bottom">
+                <a href="support.html" class="nav-item" data-tooltip="Get Support">
+                    <i class="fas fa-question-circle"></i>
+                </a>
+                <a href="login&register.html" class="nav-item logout-btn" data-tooltip="Exit Portal">
+                    <i class="fas fa-power-off"></i>
+                </a>
+            </div>
+        </nav>
+
+        <section class="portal-content">
+            <header class="top-bar">
+                <div class="system-time">
+                    <h2 id="clock">09:17 AM</h2>
+                    <p>Friday, Feb 27, 2026</p>
+                </div>
+                <div class="employee-info">
+                    <div class="welcome-tag">
+                        <span>Welcome back, <strong>Inspector Dela Cruz</strong></span>
+                        <span class="status-dot"></span>
+                    </div>
+                    <div class="station-id-small">Station: NCR-MAIN-HQ</div>
+                </div>
+            </header>
+
+            <div class="biometric-area">
+                <div class="scanner-container">
+                    <div class="scan-frame">
+                        <div class="scan-line"></div>
+                        <i class="fas fa-face-viewfinder"></i>
+                    </div>
+                    <div class="instruction">
+                        <h3>Biometric Identity Check</h3>
+                        <p>Position your face within the frame to verify attendance</p>
+                    </div>
+                </div>
+
+                <div class="action-grid">
+                    <button class="action-card check-in" onclick="location.href='verification.html'">
+                        <div class="card-icon"><i class="fas fa-sign-in-alt"></i></div>
+                        <div class="card-text">
+                            <h4>TIME IN</h4>
+                            <span>Start Shift</span>
+                        </div>
+                    </button>
+
+                    <button class="action-card check-out" onclick="location.href='verification.html'">
+                        <div class="card-icon"><i class="fas fa-sign-out-alt"></i></div>
+                        <div class="card-text">
+                            <h4>TIME OUT</h4>
+                            <span>End Shift</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <footer class="monitoring-tape">
+                <div class="tape-content">
+                    <span><i class="fas fa-clock"></i> Last Shift: 08h 12m</span>
+                    <span><i class="fas fa-calendar-check"></i> Monthly Attendance: 98%</span>
+                    <span><i class="fas fa-map-marker-alt"></i> Location Verified</span>
+                </div>
+            </footer>
+        </section>
+    </div>
+
+    
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            const options = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('clock').innerText = now.toLocaleTimeString([], options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Exit Verification Logic
+    document.querySelector('.logout-btn').addEventListener('click', function(e) {
+        e.preventDefault();
+        
+        // This creates a standard browser alert
+        const verify = confirm("TERMINATE SESSION?\n\nClick OK to return to the login screen.");
+        
+        if (verify) {
+            window.location.href = this.href;
+            }
+        });
+    </script>
+</body>
+</html>

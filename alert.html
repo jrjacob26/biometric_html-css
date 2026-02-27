@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTFRB | Emergency Broadcast</title>
+    <link rel="stylesheet" href="employee-portal.css">
+    <link rel="stylesheet" href="alert-style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-screen">
+        <nav class="side-nav">
+            <div class="logo-area">
+                <i class="fas fa-bus-alt"></i>
+            </div>
+            <div class="nav-links">
+                <a href="employee-portal.html" class="nav-item"><i class="fas fa-fingerprint"></i></a>
+                <a href="my-logs.html" class="nav-item"><i class="fas fa-history"></i></a>
+                <a href="personnel-mgmt.html" class="nav-item"><i class="fas fa-user-shield"></i></a>
+            </div>
+            <div class="side-bottom">
+                <a href="alert.html" class="nav-item active emergency-btn"><i class="fas fa-exclamation-triangle"></i></a>
+            </div>
+        </nav>
+
+        <section class="portal-content">
+            <div class="alert-container">
+                <div class="alert-icon-wrapper">
+                    <i class="fas fa-radiation"></i>
+                    <div class="pulse-ring"></div>
+                </div>
+                
+                <div class="alert-message">
+                    <h1>SYSTEM ALERT ACTIVE</h1>
+                    <p>Broadcast Level: <strong>CRITICAL</strong></p>
+                    <div class="hazard-tape"></div>
+                </div>
+
+                <div class="alert-controls">
+                    <div class="alert-card">
+                        <i class="fas fa-shield-virus"></i>
+                        <h4>Security Lockdown</h4>
+                        <span>Restrict all check-ins/outs</span>
+                        <button class="trigger-btn">ACTIVATE</button>
+                    </div>
+
+                    <div class="alert-card">
+                        <i class="fas fa-satellite-dish"></i>
+                        <h4>Broadcast Msg</h4>
+                        <span>Send to all field terminals</span>
+                        <button class="trigger-btn">COMPOSE</button>
+                    </div>
+
+                    <div class="alert-card warning">
+                        <i class="fas fa-tools"></i>
+                        <h4>Maintenance</h4>
+                        <span>Scheduled Offline Mode</span>
+                        <button class="trigger-btn">SYNC</button>
+                    </div>
+                </div>
+
+                <footer class="alert-footer">
+                    <p>Authorization Required to Reset Alert Status</p>
+                    <button class="reset-btn" onclick="location.href='biometric.html'">Clear System Alert</button>
+                </footer>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

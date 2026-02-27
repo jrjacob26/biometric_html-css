@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTFRB | Technical Support</title>
+    <link rel="stylesheet" href="employee-portal.css"> 
+    <link rel="stylesheet" href="support.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-screen">
+        <nav class="side-nav">
+            <div class="logo-area">
+                <i class="fas fa-bus-alt"></i>
+                <span class="logo-text">LTFRB</span>
+            </div>
+
+            <div class="nav-links">
+                <a href="employee-portal.html" class="nav-item" data-tooltip="Clock In/Out">
+                    <i class="fas fa-fingerprint"></i>
+                </a>
+                <a href="my-logs.html" class="nav-item" data-tooltip="My Attendance">
+                    <i class="fas fa-history"></i>
+                </a>
+                <a href="profile.html" class="nav-item" data-tooltip="My Profile">
+                    <i class="fas fa-user-circle"></i>
+                </a>
+            </div>
+
+            <div class="side-bottom">
+                <a href="support.html" class="nav-item active" data-tooltip="Get Support">
+                    <i class="fas fa-question-circle"></i>
+                </a>
+                <a href="login&register.html" class="nav-item logout-btn" data-tooltip="Exit Portal">
+                    <i class="fas fa-power-off"></i>
+                </a>
+            </div>
+        </nav>
+
+        <section class="portal-content">
+            <header class="top-bar">
+                <div class="system-time">
+                    <h2 id="clock">09:17 AM</h2>
+                    <p>Friday, Feb 27, 2026</p>
+                </div>
+                <div class="employee-info">
+                    <div class="welcome-tag">
+                        <span>Technical <strong>Support Center</strong></span>
+                        <span class="status-dot" style="background: #00d2ff; box-shadow: 0 0 10px #00d2ff;"></span>
+                    </div>
+                    <div class="station-id-small">Service Desk: IT-OPS-DIRECT</div>
+                </div>
+            </header>
+
+            <div class="support-wrapper">
+                <div class="support-main-card">
+                    <div class="support-header">
+                        <i class="fas fa-headset"></i>
+                        <h3>Help Desk Request</h3>
+                        <p>Submit a ticket for biometric issues or DTR corrections.</p>
+                    </div>
+
+                    <form class="ticket-form" onsubmit="return handleTicket(event)">
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label>Category</label>
+                                <select id="category">
+                                    <option>Scanner Recognition Issue</option>
+                                    <option>DTR Time Correction</option>
+                                    <option>Login/Auth Problems</option>
+                                    <option>Hardware Damage Report</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label>Priority Level</label>
+                                <div class="priority-selector">
+                                    <label class="p-btn"><input type="radio" name="p" checked> <span>Normal</span></label>
+                                    <label class="p-btn"><input type="radio" name="p"> <span>Urgent</span></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Detailed Description</label>
+                            <textarea id="desc" rows="5" placeholder="Please describe the issue in detail..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-ticket-btn">
+                            <i class="fas fa-paper-plane"></i> DISPATCH REQUEST
+                        </button>
+                    </form>
+                </div>
+
+                <aside class="support-sidebar">
+                    <div class="contact-box">
+                        <h4>Direct Contact</h4>
+                        <div class="c-item"><i class="fas fa-phone"></i> Loc: 4122</div>
+                        <div class="c-item"><i class="fas fa-envelope"></i> it@ltfrb.gov.ph</div>
+                    </div>
+                    <div class="status-box">
+                        <h4>Last Ticket Status</h4>
+                        <div class="ticket-status-card">
+                            <span class="t-id">#TK-8842</span>
+                            <span class="t-tag resolved">RESOLVED</span>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+
+            <footer class="monitoring-tape">
+                <div class="tape-content">
+                    <span><i class="fas fa-shield-alt"></i> Secure Support Channel</span>
+                    <span><i class="fas fa-server"></i> IT Server: Online</span>
+                    <span><i class="fas fa-user-shield"></i> Ticket Encryption: Active</span>
+                </div>
+            </footer>
+        </section>
+    </div>
+
+    <div id="toast" class="toast-notification">TICKET DISPATCHED SUCCESSFULLY</div>
+
+    <script>
+        // Synchronize Clock
+        function updateClock() {
+            const now = new Date();
+            const options = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+            document.getElementById('clock').innerText = now.toLocaleTimeString([], options);
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Handle Form
+        function handleTicket(e) {
+            e.preventDefault();
+            const btn = document.querySelector('.submit-ticket-btn');
+            const toast = document.getElementById('toast');
+            
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> PROCESSING...';
+            btn.style.opacity = "0.7";
+
+            setTimeout(() => {
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> DISPATCH REQUEST';
+                btn.style.opacity = "1";
+                toast.classList.add('show');
+                document.getElementById('desc').value = "";
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            }, 1500);
+            return false;
+        }
+    </script>
+</body>
+</html>

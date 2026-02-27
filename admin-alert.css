@@ -1,0 +1,168 @@
+/* --- ALERT THEME COLORS --- */
+:root {
+    --warn-red: #ff3e3e;
+    --warn-amber: #ff9f00;
+    --warn-info: #00d2ff;
+}
+
+.warning-text {
+    color: var(--warn-red);
+    text-shadow: 0 0 15px rgba(255, 62, 62, 0.3);
+}
+
+.broadcast-status {
+    background: rgba(0, 255, 136, 0.1);
+    color: #00ff88;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid rgba(0, 255, 136, 0.2);
+}
+
+.pulse-icon {
+    width: 8px;
+    height: 8px;
+    background: #00ff88;
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(0, 255, 136, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 255, 136, 0); }
+}
+
+/* --- GRID LAYOUT --- */
+.alert-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.alert-panel {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 30px;
+}
+
+.alert-panel h3 {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-dim);
+}
+
+/* --- TYPE CARDS --- */
+.alert-types {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.type-card {
+    cursor: pointer;
+}
+
+.type-card input { display: none; }
+
+.type-content {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.type-card.info input:checked + .type-content { border-color: var(--warn-info); color: var(--warn-info); background: rgba(0, 210, 255, 0.1); }
+.type-card.warning input:checked + .type-content { border-color: var(--warn-amber); color: var(--warn-amber); background: rgba(255, 159, 0, 0.1); }
+.type-card.critical input:checked + .type-content { border-color: var(--warn-red); color: var(--warn-red); background: rgba(255, 62, 62, 0.1); }
+
+/* --- FORM ELEMENTS --- */
+.form-section { margin-bottom: 20px; }
+.form-section label { display: block; font-size: 0.75rem; text-transform: uppercase; color: var(--text-dim); margin-bottom: 8px; }
+
+.admin-select, textarea {
+    width: 100%;
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    color: white;
+    padding: 12px;
+    outline: none;
+}
+
+.trigger-btn {
+    width: 100%;
+    background: var(--warn-red);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 10px;
+}
+
+.trigger-btn:hover { background: #d32f2f; transform: scale(1.02); box-shadow: 0 0 20px rgba(255, 62, 62, 0.4); }
+
+/* --- LOGS & OVERRIDES --- */
+.alert-log {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.log-item {
+    padding: 12px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    border-left: 4px solid #555;
+    background: rgba(255,255,255,0.02);
+}
+
+.log-item.critical { border-left-color: var(--warn-red); }
+.log-item.warning { border-left-color: var(--warn-amber); }
+.log-item.info { border-left-color: var(--warn-info); }
+
+.log-meta { font-size: 0.7rem; color: var(--text-dim); margin-bottom: 4px; }
+
+.system-override {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.system-override h4 { font-size: 0.8rem; color: var(--warn-red); margin-bottom: 15px; text-transform: uppercase; }
+
+.override-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.override-btn {
+    flex: 1;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.override-btn:hover { background: rgba(255,255,255,0.05); border-color: white; }

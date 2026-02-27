@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTFRB | Admin Command Center</title>
+    <link rel="stylesheet" href="admin-dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-screen">
+        <nav class="side-nav">
+            <div class="logo-area">
+                <i class="fas fa-bus-alt"></i>
+                <span class="logo-text">LTFRB</span>
+            </div>
+            <div class="nav-links">
+                <a href="admin-biometric.html" class="nav-item" data-tooltip="Kiosk Mode"><i class="fas fa-desktop"></i></a>
+                <a href="admin-dashboard.html" class="nav-item active" data-tooltip="Data Insights"><i class="fas fa-chart-pie"></i></a>
+                <a href="personnel-mgmt.html" class="nav-item" data-tooltip="Personnel Mgmt"><i class="fas fa-users-cog"></i></a>
+            </div>
+            <div class="side-bottom">
+                <a href="admin-alert.html" class="nav-item emergency-btn" data-tooltip="System Alert"><i class="fas fa-exclamation-triangle"></i></a>
+                <a href="#" class="nav-item logout-btn" id="logoutBtn" data-tooltip="Lock Station"><i class="fas fa-lock"></i></a>
+            </div>
+        </nav>
+
+        <section class="portal-content">
+            <header class="admin-header">
+                <div class="welcome-msg">
+                    <h1>Administrative Overview</h1>
+                    <p>System Status: <span class="online">SECURE / ENCRYPTED</span></p>
+                </div>
+                <div class="date-picker">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span id="currentDate">Feb 27, 2026</span>
+                </div>
+            </header>
+
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <i class="fas fa-user-check"></i>
+                    <div class="kpi-data">
+                        <span class="kpi-label">Compliance Rate</span>
+                        <span class="kpi-value">94.2%</span>
+                    </div>
+                </div>
+                <div class="kpi-card gold">
+                    <i class="fas fa-hourglass-half"></i>
+                    <div class="kpi-data">
+                        <span class="kpi-label">Avg. Latency</span>
+                        <span class="kpi-value">12m 04s</span>
+                    </div>
+                </div>
+                <div class="kpi-card blue">
+                    <i class="fas fa-fingerprint"></i>
+                    <div class="kpi-data">
+                        <span class="kpi-label">Biometric Matches</span>
+                        <span class="kpi-value">1,842</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-action-hub">
+                <div class="hub-header">
+                    <h3><i class="fas fa-tools"></i> System Control Hub</h3>
+                    <p>Direct overrides and administrative management</p>
+                </div>
+                <div class="action-button-grid">
+                    <button class="admin-btn primary" onclick="location.href='personnel-mgmt.html'">
+                        <div class="btn-icon"><i class="fas fa-user-plus"></i></div>
+                        <div class="btn-info">
+                            <span>Enroll Employee</span>
+                            <small>Add biometric data</small>
+                        </div>
+                    </button>
+                    <button class="admin-btn gold" onclick="alert('Generating DTR Report...')">
+                        <div class="btn-icon"><i class="fas fa-file-invoice"></i></div>
+                        <div class="btn-info">
+                            <span>Export DTR</span>
+                            <small>Monthly CSV/PDF</small>
+                        </div>
+                    </button>
+                    <button class="admin-btn blue">
+                        <div class="btn-icon"><i class="fas fa-cog"></i></div>
+                        <div class="btn-info">
+                            <span>Terminal Settings</span>
+                            <small>Kiosk Calibration</small>
+                        </div>
+                    </button>
+                    <button class="admin-btn secondary">
+                        <div class="btn-icon"><i class="fas fa-database"></i></div>
+                        <div class="btn-info">
+                            <span>Cloud Backup</span>
+                            <small>Sync manual logs</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="insights-row">
+                <div class="insight-box chart-area">
+                    <h3>Peak Log-In Hours</h3>
+                    <div class="fake-chart">
+                        <div class="bar" style="--h: 30%"><span>06AM</span></div>
+                        <div class="bar" style="--h: 60%"><span>07AM</span></div>
+                        <div class="bar highlight" style="--h: 95%"><span>08AM</span></div>
+                        <div class="bar highlight" style="--h: 85%"><span>09AM</span></div>
+                        <div class="bar" style="--h: 40%"><span>10AM</span></div>
+                        <div class="bar" style="--h: 20%"><span>11AM</span></div>
+                    </div>
+                </div>
+
+                <div class="insight-box feed-area">
+                    <h3>Recent System Access</h3>
+                    <div class="activity-feed">
+                        <div class="feed-item">
+                            <i class="fas fa-sign-in-alt in"></i>
+                            <div class="feed-text">
+                                <strong>Maria Dela Cruz</strong> verified via FaceID
+                                <span>2 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="feed-item">
+                            <i class="fas fa-user-plus add"></i>
+                            <div class="feed-text">
+                                <strong>Admin</strong> enrolled new Fingerprint
+                                <span>15 minutes ago</span>
+                            </div>
+                        </div>
+                        <div class="feed-item">
+                            <i class="fas fa-exclamation-circle alert"></i>
+                            <div class="feed-text">
+                                <strong>Failed Attempt</strong> - Station Gate 2
+                                <span>1 hour ago</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>

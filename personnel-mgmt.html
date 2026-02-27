@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LTFRB | Personnel Management</title>
+    <link rel="stylesheet" href="admin-dashboard.css"> <link rel="stylesheet" href="personnel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-screen">
+        <nav class="side-nav">
+            <div class="logo-area">
+                <i class="fas fa-bus-alt"></i>
+                <span class="logo-text">LTFRB</span>
+            </div>
+            <div class="nav-links">
+                <a href="employee-portal.html" class="nav-item"><i class="fas fa-desktop"></i></a>
+                <a href="admin-dashboard.html" class="nav-item"><i class="fas fa-chart-pie"></i></a>
+                <a href="personnel-mgmt.html" class="nav-item active"><i class="fas fa-users-cog"></i></a>
+            </div>
+            <div class="side-bottom">
+                <a href="admin-alert.html" class="nav-item emergency-btn"><i class="fas fa-exclamation-triangle"></i></a>
+                <a href="#" class="nav-item logout-btn" id="logoutBtn"><i class="fas fa-lock"></i></a>
+            </div>
+        </nav>
+
+        <section class="portal-content">
+            <header class="admin-header">
+                <div class="welcome-msg">
+                    <h1>Personnel Management</h1>
+                    <p>Manage employee biometric profiles and access levels.</p>
+                </div>
+                <button class="add-employee-btn"><i class="fas fa-plus"></i> ENROLL NEW PERSONNEL</button>
+            </header>
+
+            <div class="filter-bar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search by name or ID...">
+                </div>
+                <select class="filter-select">
+                    <option>All Departments</option>
+                    <option>Inspection Unit</option>
+                    <option>IT Operations</option>
+                    <option>Administrative</option>
+                </select>
+            </div>
+
+            <div class="table-container">
+                <table class="personnel-table">
+                    <thead>
+                        <tr>
+                            <th>Employee ID</th>
+                            <th>Full Name</th>
+                            <th>Department</th>
+                            <th>Biometrics</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="personnelData">
+                        <tr>
+                            <td>#LT-2026-001</td>
+                            <td class="user-cell">
+                                <div class="avatar">JD</div>
+                                <span>Inspector Dela Cruz</span>
+                            </td>
+                            <td>Inspection Unit</td>
+                            <td><i class="fas fa-check-circle verified"></i> FaceID/Finger</td>
+                            <td><span class="status-tag active">ON-DUTY</span></td>
+                            <td class="actions">
+                                <button title="Edit"><i class="fas fa-edit"></i></button>
+                                <button title="Delete" class="delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#LT-2026-045</td>
+                            <td class="user-cell">
+                                <div class="avatar" style="background: #5085ff;">MS</div>
+                                <span>Maria Santos</span>
+                            </td>
+                            <td>IT Operations</td>
+                            <td><i class="fas fa-check-circle verified"></i> Fingerprint</td>
+                            <td><span class="status-tag offline">OFF-DUTY</span></td>
+                            <td class="actions">
+                                <button title="Edit"><i class="fas fa-edit"></i></button>
+                                <button title="Delete" class="delete"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
